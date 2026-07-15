@@ -1,0 +1,9 @@
+# Never commit plaintext report data or secrets.
+/data/report.json
+/data/*.raw.json
+public/report.enc.json
+.env
+.env.*
+*.local
+node_modules/
+.DS_Store

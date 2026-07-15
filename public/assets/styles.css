@@ -1,0 +1,167 @@
+/* Torus Capital fundraising report — self-contained, theme-aware. */
+:root {
+  color-scheme: light;
+  --plane: #f9f9f7;
+  --surface: #fcfcfb;
+  --text-primary: #0b0b0b;
+  --text-secondary: #52514e;
+  --muted: #898781;
+  --grid: #e1e0d9;
+  --baseline: #c3c2b7;
+  --border: rgba(11, 11, 11, 0.10);
+  --good: #006300;
+  --bad: #c0322f;
+  /* metric identity hues (validated categorical slots) */
+  --m-leads: #2a78d6;
+  --m-pipeline: #4a3aa7;
+  --m-meetings: #1baf7a;
+  --m-closed: #008300;
+  --radius: 10px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --plane: #0d0d0d;
+    --surface: #1a1a19;
+    --text-primary: #ffffff;
+    --text-secondary: #c3c2b7;
+    --muted: #898781;
+    --grid: #2c2c2a;
+    --baseline: #383835;
+    --border: rgba(255, 255, 255, 0.10);
+    --good: #0ca30c;
+    --bad: #e66767;
+    --m-leads: #3987e5;
+    --m-pipeline: #9085e9;
+    --m-meetings: #199e70;
+    --m-closed: #008300;
+  }
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: var(--font);
+  background: var(--plane);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.45;
+}
+a { color: var(--m-leads); }
+
+/* ---------- gate ---------- */
+.gate {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+.gate-card {
+  width: 100%;
+  max-width: 380px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 32px 28px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+.brand {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  font-size: 20px;
+  margin: 0 0 2px;
+}
+.brand-sub { color: var(--muted); font-size: 13px; margin: 0 0 24px; }
+.gate label { display: block; font-size: 13px; color: var(--text-secondary); margin-bottom: 6px; }
+.gate input[type="password"] {
+  width: 100%;
+  font-size: 15px;
+  padding: 11px 12px;
+  border-radius: var(--radius);
+  border: 1px solid var(--baseline);
+  background: var(--plane);
+  color: var(--text-primary);
+}
+.gate input:focus { outline: 2px solid var(--m-leads); outline-offset: 1px; border-color: transparent; }
+.gate button {
+  width: 100%;
+  margin-top: 16px;
+  padding: 11px 12px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--m-leads);
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.gate button:disabled { opacity: 0.6; cursor: default; }
+.gate-error { color: var(--bad); font-size: 13px; margin-top: 12px; min-height: 18px; }
+.gate-note { color: var(--muted); font-size: 12px; margin-top: 20px; }
+
+/* ---------- dashboard ---------- */
+.hidden { display: none !important; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 28px 24px 64px; }
+header.page { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; }
+header.page h1 { font-size: 22px; font-weight: 700; letter-spacing: -0.01em; margin: 0; }
+.meta-line { color: var(--muted); font-size: 12.5px; }
+
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 22px 0 8px; }
+@media (max-width: 760px) { .tiles { grid-template-columns: repeat(2, 1fr); } }
+.tile {
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 16px 16px 14px;
+  border-top: 3px solid var(--accent, var(--m-leads));
+}
+.tile .k { color: var(--text-secondary); font-size: 12.5px; margin: 0 0 8px; display: flex; align-items: center; gap: 7px; }
+.tile .k .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.tile .v { font-size: 27px; font-weight: 700; letter-spacing: -0.02em; }
+.tile .delta { font-size: 12.5px; margin-top: 4px; font-variant-numeric: tabular-nums; }
+.delta.up { color: var(--good); }
+.delta.down { color: var(--bad); }
+.delta.flat { color: var(--muted); }
+
+.charts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 18px; }
+@media (max-width: 760px) { .charts { grid-template-columns: 1fr; } }
+.card {
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 16px 16px 12px;
+}
+.card h3 { font-size: 14px; margin: 0 0 2px; font-weight: 600; }
+.card .csub { color: var(--muted); font-size: 12px; margin: 0 0 6px; }
+.card svg { width: 100%; height: auto; display: block; }
+.bar { transition: opacity 0.1s; }
+.bar:hover { opacity: 0.82; cursor: default; }
+.axis-label, .val-label { fill: var(--muted); font-size: 10px; font-family: var(--font); }
+.val-label { fill: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.gridline { stroke: var(--grid); stroke-width: 1; }
+.baseline { stroke: var(--baseline); stroke-width: 1; }
+
+.section { margin-top: 26px; }
+.section h2 { font-size: 15px; font-weight: 600; margin: 0 0 12px; }
+table.stage { width: 100%; border-collapse: collapse; font-size: 13.5px; background: var(--surface); border-radius: 12px; overflow: hidden; }
+table.stage th, table.stage td { padding: 10px 14px; text-align: left; }
+table.stage th { color: var(--muted); font-weight: 500; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
+table.stage td.num, table.stage th.num { text-align: right; font-variant-numeric: tabular-nums; }
+table.stage tr + tr td { border-top: 1px solid var(--grid); }
+
+footer.page { margin-top: 40px; color: var(--muted); font-size: 12px; }
+
+/* tooltip */
+#tip {
+  position: fixed;
+  pointer-events: none;
+  background: var(--text-primary);
+  color: var(--surface);
+  padding: 6px 9px;
+  border-radius: 7px;
+  font-size: 12px;
+  opacity: 0;
+  transition: opacity 0.08s;
+  white-space: nowrap;
+  z-index: 10;
+  font-variant-numeric: tabular-nums;
+}

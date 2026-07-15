@@ -1,0 +1,61 @@
+name: Build & deploy Torus report
+
+on:
+  # Refresh daily at 06:15 UTC (afternoon in AU).
+  schedule:
+    - cron: "15 6 * * *"
+  # Manual refresh from the Actions tab.
+  workflow_dispatch:
+  # Rebuild when the site code changes.
+  push:
+    branches: [main]
+    paths:
+      - "public/**"
+      - "scripts/**"
+      - "config.mjs"
+      - ".github/workflows/build.yml"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Only one deploy at a time.
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Fetch data from Attio + compute metrics
+        env:
+          ATTIO_TOKEN: ${{ secrets.ATTIO_TOKEN }}
+        run: node scripts/fetch-attio.mjs
+
+      - name: Encrypt payload
+        env:
+          REPORT_PASSWORD: ${{ secrets.REPORT_PASSWORD }}
+        run: node scripts/encrypt.mjs
+
+      - name: Sanity-check that only encrypted data is being published
+        run: |
+          test -f public/report.enc.json || { echo "missing encrypted payload"; exit 1; }
+          if [ -f public/report.json ]; then echo "PLAINTEXT LEAK in public/"; exit 1; fi
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+      - id: deploy
+        uses: actions/deploy-pages@v4

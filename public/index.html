@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Torus Capital · Fundraising Report</title>
+    <link rel="stylesheet" href="assets/styles.css" />
+  </head>
+  <body>
+    <!-- Password gate -->
+    <section id="gate" class="gate">
+      <form id="gate-form" class="gate-card" autocomplete="off">
+        <h1 class="brand">Torus Capital</h1>
+        <p class="brand-sub">Fund I · Fundraising Report</p>
+        <label for="pw">Password</label>
+        <input id="pw" type="password" autocomplete="current-password" autofocus />
+        <button id="unlock-btn" type="submit">Unlock report</button>
+        <div id="gate-error" class="gate-error" role="alert"></div>
+        <p class="gate-note">Confidential. Contents are encrypted and decrypt only in your browser.</p>
+      </form>
+    </section>
+
+    <!-- Dashboard (revealed after decrypt) -->
+    <main id="app" class="wrap hidden">
+      <header class="page">
+        <h1>Torus Capital · Fund I Fundraising</h1>
+        <span id="meta" class="meta-line"></span>
+      </header>
+
+      <div id="tiles" class="tiles"></div>
+      <div id="charts" class="charts"></div>
+      <section id="stage-section" class="section"></section>
+
+      <footer class="page">
+        <p id="caveat"></p>
+        <p>Confidential. Prepared for Torus Capital GPs. Data source: Attio.</p>
+      </footer>
+    </main>
+
+    <div id="tip"></div>
+    <script src="assets/app.js"></script>
+  </body>
+</html>

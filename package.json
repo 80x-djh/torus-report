@@ -1,0 +1,16 @@
+{
+  "name": "torus-report",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Password-protected, encrypted LP fundraising report for Torus Capital (hosted on GitHub Pages).",
+  "scripts": {
+    "fetch": "node scripts/fetch-attio.mjs",
+    "encrypt": "node scripts/encrypt.mjs",
+    "build": "node scripts/fetch-attio.mjs && node scripts/encrypt.mjs",
+    "preview": "node scripts/preview.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
