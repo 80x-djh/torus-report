@@ -14,7 +14,7 @@ setup in the Manus app (manus.im → Scheduled tasks).
 
 Settings → Pages → Source: switch from **GitHub Actions** to **Deploy from a
 branch**, branch `gh-pages`, path `/`. (Or via API:
-`gh api repos/80x-org/torus-report/pages -X PUT -F build_type=legacy -F 'source[branch]=gh-pages' -F 'source[path]=/'`.)
+`gh api repos/80x-djh/torus-report/pages -X PUT -F build_type=legacy -F 'source[branch]=gh-pages' -F 'source[path]=/'`.)
 Until this flip, new builds push to `gh-pages` but the live site keeps serving
 the last Actions-built deploy — stale but intact. Do not flip before the
 `gh-pages` branch exists with a fresh build, or the site goes down.
@@ -33,7 +33,7 @@ the last Actions-built deploy — stale but intact. Do not flip before the
 |---|---|---|
 | `ATTIO_TOKEN` | Torus workspace Attio key | Same value as the old Actions secret. ⚠️ Pending rotation — Linear DAN-24. |
 | `REPORT_PASSWORD` | The site password | Its SHA-256 must match `passwordVerifierSha256` in `config.mjs` or the build fails on purpose. Lives in the GPs' heads — not in any repo. |
-| `GH_PAGES_TOKEN` | Fine-grained GitHub PAT | Scope: repository access = `80x-org/torus-report` only, permission **Contents: Read and write**. Expiry 1 year. Note: 80x-org may require org approval for fine-grained PATs — request it when creating the token. |
+| `GH_PAGES_TOKEN` | Fine-grained GitHub PAT | Scope: repository access = `80x-djh/torus-report` only, permission **Contents: Read and write**. Expiry 1 year. |
 
 ## Prompt to paste
 
@@ -42,7 +42,7 @@ Build and publish the Torus LP fundraising report. Follow these steps exactly; d
 
 The environment provides ATTIO_TOKEN, REPORT_PASSWORD and GH_PAGES_TOKEN. Never print their values.
 
-1. Clone the repo (it is public): git clone https://github.com/80x-org/torus-report.git
+1. Clone the repo (it is public): git clone https://github.com/80x-djh/torus-report.git
    cd torus-report
 2. Build: npm run build
    (fetches the data from Attio and encrypts it with REPORT_PASSWORD; the

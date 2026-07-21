@@ -50,7 +50,7 @@ if (repoOverride) {
     console.error("ERROR: GH_PAGES_TOKEN is not set (or pass REPORT_DEPLOY_REPO for local testing).");
     process.exit(1);
   }
-  remote = "https://github.com/80x-org/torus-report.git";
+  remote = "https://github.com/80x-djh/torus-report.git";
   gitEnv.GIT_CONFIG_COUNT = "1";
   gitEnv.GIT_CONFIG_KEY_0 = "http.https://github.com/.extraHeader";
   gitEnv.GIT_CONFIG_VALUE_0 =
