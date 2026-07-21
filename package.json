@@ -8,6 +8,7 @@
     "fetch": "node scripts/fetch-attio.mjs",
     "encrypt": "node scripts/encrypt.mjs",
     "build": "node scripts/fetch-attio.mjs && node scripts/encrypt.mjs",
+    "deploy": "node scripts/deploy-gh-pages.mjs",
     "preview": "node scripts/preview.mjs"
   },
   "engines": {

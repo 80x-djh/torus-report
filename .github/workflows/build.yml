@@ -1,19 +1,17 @@
 name: Build & deploy Torus report
 
 on:
-  # Refresh daily at 06:15 UTC (afternoon in AU).
-  schedule:
-    - cron: "15 6 * * *"
-  # Manual refresh from the Actions tab.
+  # DISABLED 2026-07-21: scheduled + push builds moved to a Manus scheduled task
+  # (org Actions billing is suspended — Linear DAN-25). See docs/manus-schedule.md.
+  # To fall back to Actions: restore the triggers below AND flip the repo's
+  # Pages source back to "GitHub Actions" (Settings -> Pages).
+  # schedule:
+  #   - cron: "15 6 * * *"   # daily 06:15 UTC (afternoon in AU)
+  # push:
+  #   branches: [main]
+  #   paths: ["public/**", "scripts/**", "config.mjs", ".github/workflows/build.yml"]
+  # Manual refresh from the Actions tab (requires Pages source = GitHub Actions).
   workflow_dispatch:
-  # Rebuild when the site code changes.
-  push:
-    branches: [main]
-    paths:
-      - "public/**"
-      - "scripts/**"
-      - "config.mjs"
-      - ".github/workflows/build.yml"
 
 permissions:
   contents: read

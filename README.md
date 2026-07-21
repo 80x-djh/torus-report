@@ -1,9 +1,13 @@
 # Torus Capital · Fundraising Report
 
 A password-protected, **encrypted** month-over-month LP fundraising dashboard for
-Torus Capital, hosted on GitHub Pages. Data is pulled from Attio on a schedule,
-the metrics are computed, and the payload is AES-256-GCM encrypted at build time.
-The site decrypts **in the visitor's browser** after they enter the password.
+Torus Capital, hosted on GitHub Pages. Data is pulled from Attio on a **Manus
+scheduled task** (see `docs/manus-schedule.md`; previously a GitHub Actions
+cron — suspended with the org's Actions billing, Linear DAN-25), the metrics
+are computed, and the payload is AES-256-GCM encrypted at build time. The built
+site is published by pushing `public/` to the `gh-pages` branch
+(`npm run deploy`). The site decrypts **in the visitor's browser** after they
+enter the password.
 
 ## Why it's actually private
 
@@ -44,18 +48,22 @@ lives on the **list entries**, not the `lps` object.
 
 ## Setup
 
-### Secrets (GitHub → repo → Settings → Secrets → Actions)
+### Secrets (Manus scheduled task — see `docs/manus-schedule.md`)
 
 - `ATTIO_TOKEN` — Attio API token for the Torus workspace.
 - `REPORT_PASSWORD` — the site password (plaintext). Its SHA-256 **must** match
   `passwordVerifierSha256` in `config.mjs`, or the build fails on purpose.
+- `GH_PAGES_TOKEN` — fine-grained GitHub PAT with Contents: write on this repo
+  (used to push the built site to the `gh-pages` branch).
 
 ### Enable Pages
 
-Settings → Pages → Source = **GitHub Actions**.
+Settings → Pages → Source = **Deploy from a branch**, branch `gh-pages`, path
+`/`. (Flip this only after the first Manus run has pushed `gh-pages`; until
+then the last Actions-built deploy keeps serving.)
 
-The workflow (`.github/workflows/build.yml`) runs daily, on manual dispatch, and on
-pushes that change the site. It fetches from Attio, encrypts, and deploys.
+The old workflow (`.github/workflows/build.yml`) is kept as a manual fallback
+with its automatic triggers commented out.
 
 ## Local development
 
