@@ -480,7 +480,9 @@ let ENVELOPE = null;
 
 async function boot() {
   try {
-    const res = await fetch(ENC_URL, { cache: "no-store" });
+    // Cache-bust so a stale CDN edge can never serve an old encrypted payload
+    // (a mismatched verifier would otherwise read as "wrong password").
+    const res = await fetch(`${ENC_URL}?v=${Date.now()}`, { cache: "no-store" });
     if (!res.ok) throw new Error(String(res.status));
     ENVELOPE = await res.json();
   } catch (e) {
