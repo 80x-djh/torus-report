@@ -28,9 +28,6 @@
         <span id="meta" class="meta-line"></span>
       </header>
 
-      <!-- sticky section jump-nav (built from the sections that rendered) -->
-      <nav id="nav" class="nav"></nav>
-
       <!-- headline: capital committed + progress + fund facts -->
       <section id="hero" class="hero"></section>
 
@@ -40,44 +37,17 @@
       <!-- LP channels (source split) -->
       <section id="channels-section" class="section"></section>
 
-      <!-- capital concentration: Lorenz + top-N share -->
-      <section id="concentration-section" class="section"></section>
-
       <!-- commitment size distribution + top commitments -->
       <section id="dist-section" class="section"></section>
 
-      <!-- check size by channel -->
-      <section id="checks-section" class="section"></section>
+      <!-- managed pipeline: funnel, stats, stage value -->
+      <section id="pipeline-section" class="section"></section>
 
       <!-- LP growth over time -->
       <section id="growth-section" class="section"></section>
 
-      <!-- cumulative capital + avg-check trend -->
-      <section id="growth2-section" class="section"></section>
-
-      <!-- managed pipeline: funnel + stage detail -->
-      <section id="pipeline-section" class="section"></section>
-
-      <!-- pipeline value: weighted-by-stage + commitment ladder -->
-      <section id="pipeline-value-section" class="section"></section>
-
-      <!-- pipeline timing: expected-by-timeline + deal aging -->
-      <section id="pipeline-timing-section" class="section"></section>
-
-      <!-- ownership + lead source -->
-      <section id="owners-section" class="section"></section>
-
-      <!-- segmentation breakdowns (type / interest / timeline / re-up) -->
+      <!-- breakdowns that light up as fields fill (owner / interest / timeline / type) -->
       <section id="breakdowns-section" class="section"></section>
-
-      <!-- cross-cut matrices -->
-      <section id="matrices-section" class="section"></section>
-
-      <!-- relationship hygiene: follow-ups + contact recency -->
-      <section id="hygiene-section" class="section"></section>
-
-      <!-- searchable / sortable LP table -->
-      <section id="explorer-section" class="section"></section>
 
       <!-- CRM coverage: which fields are populated -->
       <section id="coverage-section" class="section"></section>
@@ -87,19 +57,6 @@
         <p>Confidential — prepared for Torus Capital GPs. Data source: Attio. Amounts in <span id="ccy">AUD</span>.</p>
       </footer>
     </main>
-
-    <!-- drill-down drawer -->
-    <div id="scrim" class="scrim"></div>
-    <aside id="drawer" class="drawer" aria-hidden="true">
-      <div class="drawer-head">
-        <div>
-          <h3 id="drawer-title"></h3>
-          <p id="drawer-sub" class="csub"></p>
-        </div>
-        <button id="drawer-close" class="drawer-close" aria-label="Close">×</button>
-      </div>
-      <div id="drawer-body" class="drawer-body"></div>
-    </aside>
 
     <div id="tip"></div>
     <script src="assets/app.js"></script>
