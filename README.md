@@ -20,31 +20,48 @@ the data to anyone who fetches the raw JSON. Instead:
   plaintext copy anywhere in the repo or the deployed site.
 - Without the password the file is unreadable, even though the repo is public.
 - The password itself is never in the repo or in this codebase; it lives only as a
-  GitHub Actions secret and in the GPs' heads.
+  Manus schedule secret (`docs/manus-schedule.md`) and in the GPs' heads.
 
-## Metrics (month-over-month, trailing 12 months)
+## What the report shows
 
-| Tile | Meaning | Source |
-|------|---------|--------|
-| New LP leads | `lps` records created that month | object `created_at` |
-| New LPs in pipeline | Entries added to the fundraising list that month | list-entry `created_at` |
-| Sales meetings | Calendar meetings with an external participant | `/meetings` (see caveat) |
-| Closed | AUD committed by LPs at a closed status | list-entry `commitment_amount` at close |
+The workspace has **two channels**, and the report covers both:
 
-Plus a current pipeline-by-stage table. Pipeline data (status, amounts, dates)
-lives on the **list entries**, not the `lps` object.
+- **LP records** (`lps` object) — every LP, each with a `commitment_amount`
+  (currency) and a `Source` tag. This is where the committed capital lives.
+- **Managed pipeline** (`torus_fund_1_fundraising` list) — the actively-tracked
+  LP conversations: a status funnel plus (as they're filled) GP owner,
+  probability, target/committed $, interest, check range, timeline and re-up.
 
-> **Sales meetings caveat.** Attio meetings are not linked to specific LP records
-> via the API, so this counts every calendar meeting with at least one external
-> (non-`toruscap.vc`) participant as a proxy for LP/prospect meetings. The
-> `/meetings` endpoint has no server-side date filter and paginates ascending, so
-> `fetch-attio.mjs` pages through the full history (~10k meetings, a couple of
-> minutes) each run. `queryAllMeetings`' `maxPages` bounds that.
+| Section | Meaning |
+|---|---|
+| **Capital committed** (hero) | Sum of LP `commitment_amount`; shows progress to `config.fundTarget` when that's set |
+| **KPI tiles** | Total LPs, average / median check, active pipeline, win rate |
+| **Capital by channel** | Committed capital split by `Source` (e.g. Aussie Angels Syndicate vs direct/untagged) |
+| **Commitment size distribution** | LPs bucketed by check size |
+| **Top commitments** | Largest LP commitments (gated — GP eyes only) |
+| **Managed pipeline** | Stage funnel, win rate, per-stage value, probability-weighted pipeline (ask × probability) |
+| **Growth** | New LPs and capital added per month (trailing 12) |
+| **Breakdowns** | By LP type / GP owner / interest / decision timeline / re-up — each renders only once its field is in use |
+| **CRM data coverage** | Which pipeline fields are populated, as a hygiene nudge |
 
-> **Data coverage.** As of first build, `commitment_amount` / `last_contact_date`
-> are unfilled on the 17 pipeline entries, and every LP was imported in one month,
-> so closed $ reads as 0 and month-over-month is front-loaded. The dashboard states
-> this in-page and fills in automatically as the CRM is maintained.
+> **Money note.** Attio currency attributes carry the number under
+> `currency_value` (not `value`); `numberOf()` in `scripts/lib/attio.mjs` reads
+> both. The committed capital lives on the LP **records**, not the list entries.
+
+> **Honest by construction.** Fields not yet filled in Attio render as clear
+> empty states (and show up under "CRM data coverage") rather than fake numbers —
+> the report lights up automatically as the CRM is maintained. At time of writing
+> most LPs were imported in one month (so month-over-month growth is front-loaded)
+> and the pipeline entries have no deal-level $, so the funnel shows counts. The
+> dashboard states this in-page.
+
+> **Meetings are off by default.** The workspace has ~10k calendar events spanning
+> years that aren't linked to LP records, so the metric was noisy and paging the
+> full history added minutes to every build. Set `INCLUDE_MEETINGS=1` to re-enable
+> once meetings are LP-linked in Attio.
+
+> **Fund target.** Set `config.fundTarget` (AUD) to light up the headline
+> progress-to-target meter; left `null`, the hero just shows capital raised.
 
 ## Setup
 
@@ -93,5 +110,5 @@ payload is produced fresh in CI and deployed as a Pages artifact, never committe
 1. Pick the new password, compute its SHA-256:
    `printf '%s' 'NEWPASS' | shasum -a 256`
 2. Put that hex in `config.mjs` → `passwordVerifierSha256`.
-3. Update the `REPORT_PASSWORD` Actions secret.
-4. Re-run the workflow.
+3. Update the `REPORT_PASSWORD` secret in the Manus schedule (`docs/manus-schedule.md`).
+4. Trigger the schedule (or wait for the next daily run).

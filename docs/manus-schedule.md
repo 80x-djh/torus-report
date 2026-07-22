@@ -45,8 +45,10 @@ The environment provides ATTIO_TOKEN, REPORT_PASSWORD and GH_PAGES_TOKEN. Never 
 1. Clone the repo (it is public): git clone https://github.com/80x-djh/torus-report.git
    cd torus-report
 2. Build: npm run build
-   (fetches the data from Attio and encrypts it with REPORT_PASSWORD; the
-   Attio fetch pages through ~10k meetings and can take a couple of minutes)
+   (fetches the LP records + pipeline from Attio and encrypts it with
+   REPORT_PASSWORD; runs in seconds. Calendar meetings are off by default —
+   set INCLUDE_MEETINGS=1 only if that metric has been made LP-linked in Attio,
+   as it pages ~10k events and adds minutes.)
 3. Publish: npm run deploy
    (pushes public/ to the gh-pages branch; prints "up to date" when nothing changed)
 4. Report one line — deployed / up-to-date / failed — with the error verbatim on failure.
